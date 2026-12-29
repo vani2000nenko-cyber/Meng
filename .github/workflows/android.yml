@@ -54,7 +54,23 @@ jobs:
 
       - name: Build APK
         working-directory: platforms/android
-        run: ./gradlew --no-daemon --stacktrace assembleDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee /tmp/meng-android-build.log
+
+      # Temporary diagnostics: expose the actual Gradle error when the raw
+      # Actions log download is unavailable in a restricted environment.
+      - name: Report Android build diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path('/tmp/meng-android-build.log').read_text(errors='replace')
+          text = text[-12000:].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::error title=Android build failed::' + text)
+          PY
 
       - name: Verify APK and native libraries
         shell: bash
