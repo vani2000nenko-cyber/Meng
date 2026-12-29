@@ -1,0 +1,14 @@
+[package]
+name = "meng-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Meng CLI: командная строка движка (проверка совместимости, демо, версия)."
+
+[[bin]]
+name = "meng"
+path = "src/main.rs"
+
+[dependencies]
+meng-core = { path = "../meng-core" }

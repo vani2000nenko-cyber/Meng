@@ -1,0 +1,55 @@
+name: CI
+
+# Запускаем CI при каждом push и при открытии/обновлении pull request.
+# workflow_dispatch позволяет запустить проверку вручную.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: meng-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.os }} / Rust 1.85.0
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-2022
+          - ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # GitHub-hosted Windows не является Windows 10. Локальная проверка
+      # на Windows 10 остаётся отдельным шагом из docs/INSTALL.md.
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal --component rustfmt,clippy --target wasm32-wasip1
+          rustup default 1.85.0
+          rustc --version
+          cargo --version
+          rustup target list --installed
+
+      - name: Build workspace
+        run: cargo build --workspace --locked
+
+      - name: Run unit, integration and documentation tests
+        run: cargo test --workspace --locked
+
+      - name: Build workspace for WebAssembly
+        run: cargo build --workspace --target wasm32-wasip1 --locked
+
+      - name: Smoke-test Meng CLI
+        run: |
+          cargo run --quiet --locked -p meng-cli -- version
+          cargo run --quiet --locked -p meng-cli -- demo
+          cargo run --quiet --locked -p meng-cli -- check examples/demo-module/meng.module

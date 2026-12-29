@@ -1,0 +1,8 @@
+# Закреплённая версия инструментов: rustup автоматически поставит именно её
+# при первой сборке в этом репозитории (см. docs/INSTALL.md).
+[toolchain]
+channel = "1.85.0"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+# wasm32-wasip1 нужен уже на этапе 1: ядро проверяется сборкой в WebAssembly.
+targets = ["wasm32-wasip1"]
