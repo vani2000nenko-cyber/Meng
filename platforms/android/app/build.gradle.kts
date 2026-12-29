@@ -10,8 +10,8 @@ val rustLibrary = repositoryRoot.resolve("target/$rustTarget/release/libmeng_and
 val androidHome = System.getenv("ANDROID_HOME")
     ?: System.getenv("ANDROID_SDK_ROOT")
     ?: throw GradleException("ANDROID_HOME or ANDROID_SDK_ROOT must be set")
-val ndkDirectory = java.io.File(androidHome, "ndk/27.0.12077973")
-val rustLinker = java.io.File(
+val ndkDirectory = File(androidHome, "ndk/27.0.12077973")
+val rustLinker = File(
     ndkDirectory,
     "toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
 )
@@ -30,13 +30,17 @@ android {
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
+        externalNativeBuild {
+            cmake {
+                arguments += listOf("-DMENG_RUST_LIBRARY=${rustLibrary.absolutePath}")
+            }
+        }
     }
 
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
             version = "3.22.1"
-            arguments += listOf("-DMENG_RUST_LIBRARY=${rustLibrary.absolutePath}")
         }
     }
 
