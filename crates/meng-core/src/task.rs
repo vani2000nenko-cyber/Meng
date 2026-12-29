@@ -214,7 +214,9 @@ impl TaskManager {
                     report.failed += 1;
                 }
                 Err(payload) => {
-                    let detail = panic_detail(&payload);
+                    // Передаём внутренний dyn Any, а не сам Box: downcast
+                    // по Box всегда вернёт «причина не указана».
+                    let detail = panic_detail(payload.as_ref());
                     record.state = TaskState::Failed;
                     record.error = Some(MengError::task_failed(format!(
                         "задача {id} завершилась паникой: {detail}"
