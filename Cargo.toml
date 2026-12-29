@@ -1,0 +1,16 @@
+# Meng — рабочее пространство (workspace).
+# Этап 1: минимальное работающее ядро на Rust (meng-core) и CLI (meng).
+[workspace]
+resolver = "2"
+members = ["crates/meng-core", "crates/meng-cli", "crates/meng-android"]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+version = "0.1.0"
+
+[profile.release]
+# Оптимизация для библиотек движка по умолчанию Cargo; LTO не включаем:
+# он усложняет сборку для Wasm/Android на следующих этапах.
+lto = false

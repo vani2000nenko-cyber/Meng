@@ -1,0 +1,15 @@
+[package]
+name = "meng-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Meng Core: ядро движка Meng (модули, задачи, хранилище, безопасность)."
+
+[lib]
+name = "meng_core"
+path = "src/lib.rs"
+
+# Meng Core сознательно не имеет внешних зависимостей: std-only сборка
+# быстрее, переносимее (Wasm/Android) и собирается офлайн.
+[dependencies]

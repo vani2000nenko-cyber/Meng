@@ -1,0 +1,64 @@
+name: CI
+
+# Запускаем CI при каждом push и при открытии/обновлении pull request.
+# workflow_dispatch позволяет запустить проверку вручную.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: meng-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.os }} / Rust 1.85.0
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-2022
+          - ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Windows здесь — среда разработки, а не целевое Android-приложение.
+      # Локальная проверка на Windows 10 описана в docs/INSTALL.md.
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal --component rustfmt,clippy --target wasm32-wasip1
+          rustup default 1.85.0
+          rustc --version
+          cargo --version
+          rustup target list --installed
+
+      - name: Build workspace
+        run: cargo build --workspace --locked
+
+      - name: Run meng-core unit tests
+        run: cargo test -p meng-core --lib --locked
+
+      - name: Run meng-android bridge unit tests
+        run: cargo test -p meng-android --lib --locked
+
+      - name: Run meng-core integration tests
+        run: cargo test -p meng-core --test engine_integration --locked
+
+      - name: Run meng-core documentation tests
+        run: cargo test -p meng-core --doc --locked
+
+      - name: Build workspace for WebAssembly
+        run: cargo build --workspace --target wasm32-wasip1 --locked
+
+      - name: Smoke-test Meng CLI
+        run: |
+          cargo run --quiet --locked -p meng-cli -- version
+          cargo run --quiet --locked -p meng-cli -- demo
+          cargo run --quiet --locked -p meng-cli -- check examples/demo-module/meng.module

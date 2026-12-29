@@ -1,0 +1,15 @@
+/target/
+**/*.rs.bk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Android-generated files and local SDK configuration
+/platforms/android/.gradle/
+/platforms/android/build/
+/platforms/android/app/build/
+/platforms/android/local.properties
+*.apk
+*.aab
