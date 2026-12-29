@@ -1,3 +1,5 @@
+import java.io.File
+
 plugins {
     id("com.android.application") version "8.7.0"
 }
