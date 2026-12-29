@@ -303,6 +303,7 @@ mod tests {
         let report = tm.tick(10);
         assert_eq!(report.failed, 1);
         assert_eq!(report.completed, 1);
+        assert_eq!(tm.state(good), Some(TaskState::Completed));
         let err = tm.error(bad).unwrap();
         assert_eq!(err.code(), ErrorCode::TaskFailed);
         assert!(err.message().contains("взрыв внутри задачи"));
