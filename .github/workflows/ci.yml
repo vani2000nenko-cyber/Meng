@@ -45,6 +45,9 @@ jobs:
       - name: Run meng-core unit tests
         run: cargo test -p meng-core --lib --locked
 
+      - name: Run meng-android bridge unit tests
+        run: cargo test -p meng-android --lib --locked
+
       - name: Run meng-core integration tests
         run: cargo test -p meng-core --test engine_integration --locked
 

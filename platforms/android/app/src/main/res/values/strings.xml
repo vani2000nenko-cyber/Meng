@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Meng for Android</string>
+    <string name="title">Meng Core for Android</string>
+    <string name="initial_status">Нажмите кнопку, чтобы проверить Rust Core.</string>
+    <string name="check_button">Проверить ядро</string>
+    <string name="version_format">Meng Core API: %1$s</string>
+    <string name="manifest_compatible">Манифест demo-module: совместим</string>
+    <string name="manifest_incompatible">Манифест demo-module: несовместим</string>
+    <string name="manifest_error">Ошибка разбора манифеста demo-module</string>
+    <string name="native_error">Ошибка native bridge: %1$s</string>
+</resources>
