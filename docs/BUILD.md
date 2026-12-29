@@ -2,7 +2,7 @@
 
 ## Одна команда
 
-Из корня репозитория на Windows 10:
+Из корня репозитория на компьютере разработчика (Windows 10):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1
@@ -79,9 +79,9 @@ cargo run -p meng-cli -- check examples\demo-module\meng.module
 
 В песочнице сборка и тесты выполнены для цели `wasm32-wasip1` с помощью
 rustc 1.100.1, запущенного через WebAssembly. Это проверяет сам код ядра,
-но **не заменяет сборку MSVC на вашем Windows 10**. Команда
-Команда `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1` создана специально для этой финальной проверки на
-рабочей платформе.
+но **не заменяет сборку MSVC на вашем компьютере с Windows 10**. Команда
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1`
+создана для проверки рабочей среды разработчика.
 
 На Android и в браузере сборка будет проверена отдельно на соответствующих
 этапах; результат `wasm32-wasip1` здесь не означает готовность приложения
@@ -103,8 +103,9 @@ cargo run --quiet --locked -p meng-cli -- demo
 cargo run --quiet --locked -p meng-cli -- check examples/demo-module/meng.module
 ```
 
-GitHub-hosted Windows не является Windows 10. Этот CI проверяет Windows-среду
-Actions, но не заменяет локальный запуск `scripts/build.ps1` на вашем ПК.
+GitHub-hosted Windows проверяет среду разработки, а не целевое
+Android-приложение. Локальный запуск `scripts/build.ps1` на вашем ПК с
+Windows 10 остаётся отдельной проверкой рабочей среды.
 
 ## Фактический результат первой проверки
 
@@ -121,4 +122,5 @@ Actions, но не заменяет локальный запуск `scripts/bui
   `MENG-1006` (несовместимость с ядром `0.1.0`).
 
 Это не результат `cargo test` на Windows/MSVC и не тест Android или браузера.
-Финальную проверку рабочей платформы выполняет команда из начала документа.
+Финальную проверку рабочей среды Windows 10 выполняет команда из начала
+dокумента; Android-приложение будет проверено отдельно на Android-этапах.

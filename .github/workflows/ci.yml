@@ -29,8 +29,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # GitHub-hosted Windows не является Windows 10. Локальная проверка
-      # на Windows 10 остаётся отдельным шагом из docs/INSTALL.md.
+      # Windows здесь — среда разработки, а не целевое Android-приложение.
+      # Локальная проверка на Windows 10 описана в docs/INSTALL.md.
       - name: Install pinned Rust toolchain
         run: |
           rustup toolchain install 1.85.0 --profile minimal --component rustfmt,clippy --target wasm32-wasip1
